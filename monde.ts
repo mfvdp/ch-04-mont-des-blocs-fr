@@ -334,9 +334,11 @@ function decoderSauvegarde(donnees: Buffer): boolean {
     let x = donnees.getNumber(NumberFormat.UInt16LE, 6)
     let y = donnees.getNumber(NumberFormat.UInt16LE, 8)
     let z = donnees.getNumber(NumberFormat.UInt16LE, 10)
+    // Quand on saute du bloc le plus haut, on est un instant au-dessus du monde. Un monde sauvegardé juste à ce moment
+    // est valable aussi.
     if (x < PERSO_DEMI_LARGEUR || z < PERSO_DEMI_LARGEUR ||
         x >= MONDE_LARGEUR * UNITE - PERSO_DEMI_LARGEUR || z >= MONDE_LARGEUR * UNITE - PERSO_DEMI_LARGEUR ||
-        y < UNITE || y > MONDE_HAUTEUR * UNITE ||
+        y < UNITE || y > (MONDE_HAUTEUR + 2) * UNITE ||
         donnees.getNumber(NumberFormat.UInt16LE, 12) >= 62832 ||
         donnees.getNumber(NumberFormat.UInt16LE, 14) > 24000) return false
     for (let i = 0; i < reserve.length; i++) {

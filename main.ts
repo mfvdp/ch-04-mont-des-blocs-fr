@@ -106,7 +106,7 @@ function lancerJeu() {
     afficherMessage(aPioche ? "Pioche prête. En route !" : "MENU : crée ta pioche")
 }
 function apresFilm() {
-    music.stopAllSounds()
+    faireTaire()
     if (filmRejoue) {
         filmRejoue = false
         lancerJeu()
@@ -177,11 +177,11 @@ function executerLigneMenu() {
         filmRejoue = true
         touchesVerrouillees = true
         dernierChapitreFilm = -1
-        music.stopAllSounds()
+        faireTaire()
         filmPreparer()
     } else if (ligneMenu == 9) {
         sonActif = !sonActif
-        if (!sonActif) music.stopAllSounds()
+        if (!sonActif) faireTaire()
     } else if (ligneMenu == 11) {
         // Le volume n'est enregistré qu'à la fermeture du menu (actualiserJeu regarde volumeNonSauve), pas
         // à chaque appui.
@@ -205,7 +205,7 @@ controller.menu.onEvent(ControllerButtonEvent.Pressed, function () {
     if (maintenant < menuCalmeJusquaMs) return
     if (!filmFini) {
         filmSauter()
-        music.stopAllSounds()
+        faireTaire()
         filmRejoue = false
         lancerJeu()
         menuCalmeJusquaMs = maintenant + ECRAN_CALME_MS
@@ -231,7 +231,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         // Un appui saute une station : vol -> carte -> titre -> exercice ou image de titre ; après « Revoir l'intro »
         // dans l'établi, on passe ensuite directement au jeu.
         if (allerAStationSuivante()) {
-            music.stopAllSounds()
+            faireTaire()
             if (filmFini) apresFilm()
         }
     } else if (exerciceActif && exerciceAuBout) terminerExercice(true)
